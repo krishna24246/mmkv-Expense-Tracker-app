@@ -37,7 +37,7 @@ Both values are saved synchronously and loaded instantly on app launch.
 
 ## Screenshot
 
-> Add a screenshot of your app here.
+> screenshot of app .
 > <img width="427" height="947" alt="image" src="https://github.com/user-attachments/assets/705c4a57-3a14-4d8c-985e-cd25e40f4a3d" />
 
 
