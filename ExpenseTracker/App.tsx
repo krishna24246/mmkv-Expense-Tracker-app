@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { StyleSheet, Text, View, TextInput, Button, SafeAreaView, StatusBar, Alert } from 'react-native';
-// Sahi path se functions import ho rahe hain
+
 import { saveUserName, getUserName, saveUserBudget, getUserBudget } from './src/storage/storage';
 
 export default function App() {
@@ -10,7 +10,6 @@ export default function App() {
   const [savedName, setSavedName] = useState<string>('');
   const [savedBudget, setSavedBudget] = useState<string>('');
 
-  // App load hote hi MMKV se data read hoga
   useEffect(() => {
     const localName = getUserName();
     const localBudget = getUserBudget();
@@ -19,7 +18,7 @@ export default function App() {
     setSavedBudget(localBudget);
   }, []);
 
-  // Save button dabane par validation aur storage update hoga
+  
   const handleSave = () => {
     if (!name.trim() || !budget.trim()) {
       Alert.alert('Error', 'Bhai, Name aur Budget dono daalo!');
@@ -29,11 +28,11 @@ export default function App() {
     saveUserName(name.trim());
     saveUserBudget(budget.trim());
 
-    // Screen instant update karne ke liye state refresh
+    
     setSavedName(name.trim());
     setSavedBudget(budget.trim());
 
-    // Input fields khali karne ke liye
+  
     setName('');
     setBudget('');
     
@@ -46,7 +45,6 @@ export default function App() {
       
       <Text style={styles.title}>💰 Expense Tracker</Text>
 
-      {/* Card Section */}
       <View style={styles.card}>
         <Text style={styles.welcomeText}>
           Welcome, {savedName ? savedName : 'New User'}!
@@ -56,7 +54,7 @@ export default function App() {
         </Text>
       </View>
 
-      {/* Input Form Section */}
+    
       <View style={styles.inputContainer}>
         <Text style={styles.label}>Update Profile Info:</Text>
         
@@ -83,7 +81,7 @@ export default function App() {
   );
 }
 
-// Styling
+
 const styles = StyleSheet.create({
   container: {
     flex: 1,
